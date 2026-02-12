@@ -1,0 +1,22 @@
+==== API TEST RUN (Wed 02/11/2026 19:45:19.44) ==== 
+
+--- Test 1: GET Success (JSONPlaceholder) --- 
+Running Successful GET Test...
+Checking status code...
+PASS: Status 200 OK
+DONE
+
+--- Test 2: POST 201 (JSONPlaceholder) --- 
+Testing status code 201 for POST...
+PASS: Status 201 Created
+INFO: Response contains an "id" field
+DONE
+
+--- Test 3: 404 Error (httpbin) --- 
+Testing 404 Error Response...
+PASS: Correctly received 404
+DONE
+
+--- Test 4: Performance ~3s (httpbin) --- 
+Testing API Response Time...
+Response time: 5.138352 seconds

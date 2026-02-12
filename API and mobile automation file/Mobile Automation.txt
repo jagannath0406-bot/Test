@@ -1,0 +1,142 @@
+Prereqs:
+Node.js ≥ 10.16 (v6 baseline of this project)
+Java JDK, Android Studio (includes SDK, AVD Manager) for Android emulator.
+Appium Server (either Appium Desktop or appium via npm).
+
+1) Clone the boilerplate & install
+
+git clone https://github.com/Arjun-Ar91/WebdriverIO-V6-appium-cucumber-boilerplate.git
+cd WebdriverIO-V6-appium-cucumber-boilerplate
+npm i
+
+2) Set up emulator & Appium locally
+
+Open Android Studio → AVD Manager → Create a virtual device (e.g., Pixel 6) → pick a system image (e.g., Android 13).
+Start the emulator: emulator -avd <Your_AVD_Name> (or from AVD Manager).
+Start Appium server:  appium
+
+
+3) Update capabilities for your emulator / device
+Edit:
+
+config/android.info.js (for Android runs)
+config/ios.info.js (for iOS runs)
+
+// Example (android.info.js)
+module.exports = {
+  deviceName: 'Pixel_6_API_33',   // your AVD name
+  platformVersion: '13',          // emulator’s Android version
+  app: 'apps/YourHybridOrNativeApp.apk', // path to your app
+  // if mobile web run, set browserName: 'Chrome' and omit app
+};
+
+4) Add your feature (≥ 10 steps), step defs, and screen/page files
+
+Create a feature file (e.g., src/features/login.feature)
+Feature: User Login (Hybrid/Native)
+  As a user of the mobile app
+  I want to login with valid credentials
+  So that I can access my home screen
+
+  @smoke @login
+  Scenario: Successful login with valid credentials
+    Given the app is launched
+    And I am on the login screen
+    When I enter username "testuser"
+    And I enter password "Password@123"
+    And I tap the "Sign In" button
+    Then I should see the home screen
+    And the product should contain "Sauce Labs Backpack"
+    When I open the menu
+    And I tap "Logout"
+    Then I should return to the login screen
+
+Create a screen/page object (e.g., src/screens/Login.screen.js)
+class LoginScreen {
+  get username()       { return $('~username'); }      // accessibility id
+  get password()       { return $('~password'); }
+  get signInBtn()      { return $('~signin'); }
+  get homeBanner()     { return $('~home_banner'); }
+  get menuBtn()        { return $('~menu'); }
+  get logoutBtn()      { return $('~logout'); }
+
+  async enterUsername(value) { await this.username.setValue(value); }
+  async enterPassword(value) { await this.password.setValue(value); }
+  async tapSignIn()          { await this.signInBtn.click(); }
+  async openMenu()           { await this.menuBtn.click(); }
+  async logout()             { await this.logoutBtn.click(); }
+}
+module.exports = new LoginScreen();
+
+
+Create step definitions (e.g., src/steps/login.steps.js)
+const { Given, When, Then } = require('cucumber');
+const Login = require('../screens/Login.screen');
+
+Given('the app is launched', async function () {
+  // Often no-op; WDIO/Appium launches app per caps.
+});
+
+Given('I am on the login screen', async function () {
+  // Optional: verify a unique element on the login screen
+  await expect(Login.username).toBeDisplayed();
+});
+
+When('I enter username {string}', async function (user) {
+  await Login.enterUsername(user);
+});
+
+When('I enter password {string}', async function (pwd) {
+  await Login.enterPassword(pwd);
+});
+
+When('I tap the {string} button', async function (btnText) {
+  // Map btnText if needed; here we tap the sign-in only
+  await Login.tapSignIn();
+});
+
+Then('I should see the home screen', async function () {
+  await expect(Login.homeBanner).toBeDisplayed();
+});
+
+Then('the product should contain {string}', async function (text) {
+  const banner = await Login.homeBanner;
+  await expect(banner).toHaveTextContaining(text);
+});
+
+
+When('I open the menu', async function () {
+  await Login.openMenu();
+});
+
+When('I tap {string}', async function (menuItem) {
+  if (menuItem.toLowerCase() === 'logout') {
+    await Login.logout();
+  }
+});
+
+Then('I should return to the login screen', async function () {
+  await expect(Login.username).toBeDisplayed();
+});
+
+
+5) Run a dry‑run on the emulator with report
+ Start  emulator + Appium server
+# Android native with your .apk
+npm run android
+
+# OR Android mobile web (Chrome)
+npm run androidBrowser
+
+# iOS native / Safari (macOS only)
+npm run ios
+npm run iosBrowser
+
+6) Push to your GitHub
+
+
+
+
+
+
+

@@ -1,0 +1,16 @@
+{
+  "args": {}, 
+  "data": "", 
+  "files": {}, 
+  "form": {}, 
+  "headers": {
+    "Accept": "application/json", 
+    "Cache-Control": "max-stale=0", 
+    "Host": "httpbin.org", 
+    "Pragma": "no-cache", 
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36", 
+    "X-Amzn-Trace-Id": "Root=1-698c8fc7-67a8edeb26476c0530e5c1ad"
+  }, 
+  "origin": "171.79.50.136, 148.64.4.11", 
+  "url": "https://httpbin.org/delay/3"
+}
