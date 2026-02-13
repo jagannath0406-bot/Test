@@ -1,0 +1,396 @@
+{
+  "info": {
+    "name": "API Test Assignment (Postman)",
+    "_postman_id": "d3c9cbb0-9a6d-4a7e-9c8e-assign-001",
+    "description": "Automated API tests covering happy paths, status codes, schema validation, error handling, and basic performance checks using JSONPlaceholder and httpbin.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "JSONPlaceholder - Posts",
+      "item": [
+        {
+          "name": "GET All Posts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{jsonPlaceholderBaseUrl}}/posts",
+              "host": [
+                "{{jsonPlaceholderBaseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type is JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.match(/application\\/json/i));",
+                  "pm.test('Responds within threshold', () => pm.expect(pm.response.responseTime).to.be.below(parseInt(pm.environment.get('responseTimeThreshold')||'1500')));",
+                  "const json = pm.response.json();",
+                  "pm.test('Response is array with items', () => { pm.expect(Array.isArray(json)).to.be.true; pm.expect(json.length).to.be.above(0); });",
+                  "const listSchema = { type: 'array', items: { type: 'object', required: ['userId','id','title','body'], properties: { userId: {type: 'number'}, id: {type: 'number'}, title: {type: 'string'}, body: {type: 'string'} } } };",
+                  "pm.test('List matches schema', () => pm.response.to.have.jsonSchema(listSchema));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Post by Id",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (pm.iterationData && pm.iterationData.get('postId')) {",
+                  "  pm.environment.set('postId', pm.iterationData.get('postId'));",
+                  "} else if (!pm.environment.get('postId')) {",
+                  "  pm.environment.set('postId', Math.floor(Math.random()*100)+1);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const schema = { type: 'object', required: ['userId','id','title','body'], properties: { userId:{type:'number'}, id:{type:'number'}, title:{type:'string'}, body:{type:'string'} } };",
+                  "pm.test('Schema valid', () => pm.response.to.have.jsonSchema(schema));",
+                  "pm.test('Id matches requested', () => { const reqId = parseInt(pm.environment.get('postId')); const res = pm.response.json(); pm.expect(res.id).to.eql(reqId); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{jsonPlaceholderBaseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{jsonPlaceholderBaseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Create Post",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "function setDefault(k,v){ if(!pm.iterationData.get(k) && !pm.environment.get(k)){ pm.environment.set(k, v); } }",
+                  "setDefault('userId', Math.floor(Math.random()*10)+1);",
+                  "setDefault('title', 'Autotest title ' + Date.now());",
+                  "setDefault('body', 'Autotest body ' + Date.now());"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.test('Responds within threshold', () => pm.expect(pm.response.responseTime).to.be.below(parseInt(pm.environment.get('responseTimeThreshold')||'1500')));",
+                  "const json = pm.response.json();",
+                  "pm.test('Has numeric id', () => pm.expect(json).to.have.property('id').that.is.a('number'));",
+                  "pm.test('Echoed fields match', () => { pm.expect(json.title).to.eql(pm.environment.get('title')||pm.iterationData.get('title')); pm.expect(json.body).to.eql(pm.environment.get('body')||pm.iterationData.get('body')); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{title}}\",\n  \"body\": \"{{body}}\",\n  \"userId\": {{userId}}\n}"
+            },
+            "url": {
+              "raw": "{{jsonPlaceholderBaseUrl}}/posts",
+              "host": [
+                "{{jsonPlaceholderBaseUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT Update Post",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (!pm.environment.get('postId')) pm.environment.set('postId', 1);",
+                  "pm.environment.set('title', (pm.environment.get('title')||'Updated title') + ' - PUT');",
+                  "pm.environment.set('body', (pm.environment.get('body')||'Updated body') + ' - PUT');"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Updated fields present', () => { pm.expect(json.title).to.include('PUT'); pm.expect(json.body).to.include('PUT'); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{postId}},\n  \"title\": \"{{title}}\",\n  \"body\": \"{{body}}\",\n  \"userId\": {{userId}}\n}"
+            },
+            "url": {
+              "raw": "{{jsonPlaceholderBaseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{jsonPlaceholderBaseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PATCH Update Post",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "if (!pm.environment.get('postId')) pm.environment.set('postId', 1);",
+                  "pm.environment.set('title', 'Patched Title ' + Date.now());"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.test('Title patched', () => pm.expect(json.title).to.include('Patched Title'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{title}}\"\n}"
+            },
+            "url": {
+              "raw": "{{jsonPlaceholderBaseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{jsonPlaceholderBaseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status is 200 or 204', () => pm.expect([200,204]).to.include(pm.response.code));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{jsonPlaceholderBaseUrl}}/posts/{{postId}}",
+              "host": [
+                "{{jsonPlaceholderBaseUrl}}"
+              ],
+              "path": [
+                "posts",
+                "{{postId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "httpbin - Error & Edge Cases",
+      "item": [
+        {
+          "name": "GET 404 Not Found",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{httpbinBaseUrl}}/status/404",
+              "host": [
+                "{{httpbinBaseUrl}}"
+              ],
+              "path": [
+                "status",
+                "404"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET 400 Bad Request",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{httpbinBaseUrl}}/status/400",
+              "host": [
+                "{{httpbinBaseUrl}}"
+              ],
+              "path": [
+                "status",
+                "400"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400', () => pm.response.to.have.status(400));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delayed Response (3s)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{httpbinBaseUrl}}/delay/3",
+              "host": [
+                "{{httpbinBaseUrl}}"
+              ],
+              "path": [
+                "delay",
+                "3"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const slow = parseInt(pm.environment.get('slowThreshold')||'5000');",
+                  "pm.test('Responds under slow threshold', () => pm.expect(pm.response.responseTime).to.be.below(slow));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Validate JSON Shape (/json)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{httpbinBaseUrl}}/json",
+              "host": [
+                "{{httpbinBaseUrl}}"
+              ],
+              "path": [
+                "json"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const schema = { type: 'object', required: ['slideshow'], properties: { slideshow: { type: 'object', required:['title','slides'] } } };",
+                  "pm.test('Schema valid', () => pm.response.to.have.jsonSchema(schema));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

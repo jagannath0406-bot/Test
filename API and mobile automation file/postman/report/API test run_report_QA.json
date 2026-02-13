@@ -1,0 +1,492 @@
+{
+	"id": "40fedc8e-79f3-4885-acad-6f2b5053658d",
+	"name": "API Test Assignment (Postman)",
+	"timestamp": "2026-02-13T07:36:45.398Z",
+	"collection_id": "33009218-5e61e218-b590-45eb-afc4-6860df0b2da7",
+	"folder_id": 0,
+	"environment_id": "33009218-7709d0a2-79af-497c-afc3-089f8fa58e98",
+	"totalPass": 45,
+	"delay": 0,
+	"persist": true,
+	"status": "error",
+	"startedAt": "2026-02-13T07:36:18.118Z",
+	"totalFail": 15,
+	"results": [
+		{
+			"id": "09e20dca-07ed-449b-8a4e-e71358223d76",
+			"name": "GET All Posts",
+			"url": "https://dummyjson.com/posts",
+			"time": 169,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Content-Type is JSON": true,
+				"Responds within threshold": true,
+				"Response is array with items": false,
+				"List matches schema": false
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 3,
+					"fail": 0
+				},
+				"Content-Type is JSON": {
+					"pass": 3,
+					"fail": 0
+				},
+				"Responds within threshold": {
+					"pass": 3,
+					"fail": 0
+				},
+				"Response is array with items": {
+					"pass": 0,
+					"fail": 3
+				},
+				"List matches schema": {
+					"pass": 0,
+					"fail": 3
+				}
+			},
+			"times": [
+				1474,
+				128,
+				169
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Content-Type is JSON": true,
+					"Responds within threshold": true,
+					"Response is array with items": false,
+					"List matches schema": false
+				},
+				{
+					"Status code is 200": true,
+					"Content-Type is JSON": true,
+					"Responds within threshold": true,
+					"Response is array with items": false,
+					"List matches schema": false
+				},
+				{
+					"Status code is 200": true,
+					"Content-Type is JSON": true,
+					"Responds within threshold": true,
+					"Response is array with items": false,
+					"List matches schema": false
+				}
+			]
+		},
+		{
+			"id": "88c6cb57-03af-48bd-93bb-4f811b5c150a",
+			"name": "GET Post by Id",
+			"url": "https://dummyjson.com/posts/3",
+			"time": 440,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Schema valid": true,
+				"Id matches requested": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 3,
+					"fail": 0
+				},
+				"Schema valid": {
+					"pass": 3,
+					"fail": 0
+				},
+				"Id matches requested": {
+					"pass": 3,
+					"fail": 0
+				}
+			},
+			"times": [
+				353,
+				413,
+				440
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Schema valid": true,
+					"Id matches requested": true
+				},
+				{
+					"Status code is 200": true,
+					"Schema valid": true,
+					"Id matches requested": true
+				},
+				{
+					"Status code is 200": true,
+					"Schema valid": true,
+					"Id matches requested": true
+				}
+			]
+		},
+		{
+			"id": "9fb4aa12-5367-4d5a-8ed0-bdf437e32f3f",
+			"name": "POST Create Post",
+			"url": "https://dummyjson.com/posts",
+			"time": 338,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status 201 Created": false,
+				"Responds within threshold": true
+			},
+			"testPassFailCounts": {
+				"Status 201 Created": {
+					"pass": 0,
+					"fail": 3
+				},
+				"Responds within threshold": {
+					"pass": 3,
+					"fail": 0
+				}
+			},
+			"times": [
+				424,
+				331,
+				338
+			],
+			"allTests": [
+				{
+					"Status 201 Created": false,
+					"Responds within threshold": true
+				},
+				{
+					"Status 201 Created": false,
+					"Responds within threshold": true
+				},
+				{
+					"Status 201 Created": false,
+					"Responds within threshold": true
+				}
+			]
+		},
+		{
+			"id": "c82a3bf4-402f-4e8c-8d3c-81029afc3df2",
+			"name": "PUT Update Post",
+			"url": "https://dummyjson.com/posts/3",
+			"time": 338,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status 200 OK": true,
+				"Updated fields present": false
+			},
+			"testPassFailCounts": {
+				"Status 200 OK": {
+					"pass": 3,
+					"fail": 0
+				},
+				"Updated fields present": {
+					"pass": 0,
+					"fail": 3
+				}
+			},
+			"times": [
+				351,
+				345,
+				338
+			],
+			"allTests": [
+				{
+					"Status 200 OK": true,
+					"Updated fields present": false
+				},
+				{
+					"Status 200 OK": true,
+					"Updated fields present": false
+				},
+				{
+					"Status 200 OK": true,
+					"Updated fields present": false
+				}
+			]
+		},
+		{
+			"id": "b9dca6d5-1259-4835-b0e6-38ad9aef331a",
+			"name": "PATCH Update Post",
+			"url": "https://dummyjson.com/posts/3",
+			"time": 341,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status 200 OK": true,
+				"Title patched": false
+			},
+			"testPassFailCounts": {
+				"Status 200 OK": {
+					"pass": 3,
+					"fail": 0
+				},
+				"Title patched": {
+					"pass": 0,
+					"fail": 3
+				}
+			},
+			"times": [
+				339,
+				346,
+				341
+			],
+			"allTests": [
+				{
+					"Status 200 OK": true,
+					"Title patched": false
+				},
+				{
+					"Status 200 OK": true,
+					"Title patched": false
+				},
+				{
+					"Status 200 OK": true,
+					"Title patched": false
+				}
+			]
+		},
+		{
+			"id": "ff5d0dc0-6595-4167-b54a-4b6857df42c4",
+			"name": "DELETE Post",
+			"url": "https://dummyjson.com/posts/3",
+			"time": 352,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status is 200 or 204": true
+			},
+			"testPassFailCounts": {
+				"Status is 200 or 204": {
+					"pass": 3,
+					"fail": 0
+				}
+			},
+			"times": [
+				339,
+				337,
+				352
+			],
+			"allTests": [
+				{
+					"Status is 200 or 204": true
+				},
+				{
+					"Status is 200 or 204": true
+				},
+				{
+					"Status is 200 or 204": true
+				}
+			]
+		},
+		{
+			"id": "b4487744-07fb-4049-bee4-8c8e46163a9d",
+			"name": "GET 404 Not Found",
+			"url": "https://httpbin.org/status/404",
+			"time": 305,
+			"responseCode": {
+				"code": 404,
+				"name": "NOT FOUND"
+			},
+			"tests": {
+				"Status 404": true
+			},
+			"testPassFailCounts": {
+				"Status 404": {
+					"pass": 3,
+					"fail": 0
+				}
+			},
+			"times": [
+				1559,
+				580,
+				305
+			],
+			"allTests": [
+				{
+					"Status 404": true
+				},
+				{
+					"Status 404": true
+				},
+				{
+					"Status 404": true
+				}
+			]
+		},
+		{
+			"id": "737126b5-fa97-4928-b79a-01f52501f65f",
+			"name": "GET 400 Bad Request",
+			"url": "https://httpbin.org/status/400",
+			"time": 292,
+			"responseCode": {
+				"code": 400,
+				"name": "BAD REQUEST"
+			},
+			"tests": {
+				"Status 400": true
+			},
+			"testPassFailCounts": {
+				"Status 400": {
+					"pass": 3,
+					"fail": 0
+				}
+			},
+			"times": [
+				866,
+				362,
+				292
+			],
+			"allTests": [
+				{
+					"Status 400": true
+				},
+				{
+					"Status 400": true
+				},
+				{
+					"Status 400": true
+				}
+			]
+		},
+		{
+			"id": "82cb2cfe-4d9b-44ac-82c8-1202bca49668",
+			"name": "Delayed Response (3s)",
+			"url": "https://httpbin.org/delay/3",
+			"time": 4466,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Responds under slow threshold": true
+			},
+			"testPassFailCounts": {
+				"Responds under slow threshold": {
+					"pass": 3,
+					"fail": 0
+				}
+			},
+			"times": [
+				3619,
+				3611,
+				4466
+			],
+			"allTests": [
+				{
+					"Responds under slow threshold": true
+				},
+				{
+					"Responds under slow threshold": true
+				},
+				{
+					"Responds under slow threshold": true
+				}
+			]
+		},
+		{
+			"id": "450b1645-4691-424f-8544-23b16d558948",
+			"name": "Validate JSON Shape (/json)",
+			"url": "https://httpbin.org/json",
+			"time": 488,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status 200": true,
+				"Schema valid": true
+			},
+			"testPassFailCounts": {
+				"Status 200": {
+					"pass": 3,
+					"fail": 0
+				},
+				"Schema valid": {
+					"pass": 3,
+					"fail": 0
+				}
+			},
+			"times": [
+				295,
+				362,
+				488
+			],
+			"allTests": [
+				{
+					"Status 200": true,
+					"Schema valid": true
+				},
+				{
+					"Status 200": true,
+					"Schema valid": true
+				},
+				{
+					"Status 200": true,
+					"Schema valid": true
+				}
+			]
+		}
+	],
+	"count": 3,
+	"totalTime": 23963,
+	"collection": {
+		"requests": [
+			{
+				"id": "09e20dca-07ed-449b-8a4e-e71358223d76",
+				"method": "GET"
+			},
+			{
+				"id": "88c6cb57-03af-48bd-93bb-4f811b5c150a",
+				"method": "GET"
+			},
+			{
+				"id": "9fb4aa12-5367-4d5a-8ed0-bdf437e32f3f",
+				"method": "POST"
+			},
+			{
+				"id": "c82a3bf4-402f-4e8c-8d3c-81029afc3df2",
+				"method": "PUT"
+			},
+			{
+				"id": "b9dca6d5-1259-4835-b0e6-38ad9aef331a",
+				"method": "PATCH"
+			},
+			{
+				"id": "ff5d0dc0-6595-4167-b54a-4b6857df42c4",
+				"method": "DELETE"
+			},
+			{
+				"id": "b4487744-07fb-4049-bee4-8c8e46163a9d",
+				"method": "GET"
+			},
+			{
+				"id": "737126b5-fa97-4928-b79a-01f52501f65f",
+				"method": "GET"
+			},
+			{
+				"id": "82cb2cfe-4d9b-44ac-82c8-1202bca49668",
+				"method": "GET"
+			},
+			{
+				"id": "450b1645-4691-424f-8544-23b16d558948",
+				"method": "GET"
+			}
+		]
+	}
+}
